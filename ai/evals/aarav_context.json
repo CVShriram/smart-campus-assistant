@@ -1,0 +1,120 @@
+{
+  "now_utc": "2026-12-11T12:00:00Z",
+  "profile": {
+    "user_id": "u-aarav-0001",
+    "name": "Aarav Sharma",
+    "email": "aarav@example.test",
+    "year": "3",
+    "department": "CSE",
+    "skills": ["Python", "React", "SQL", "Git"],
+    "interests": ["hackathons", "open source"]
+  },
+  "deadlines": [
+    {
+      "id": "d-physics-lab",
+      "title": "Physics lab record",
+      "type": "assignment",
+      "due_at": "2026-12-12T23:59:00Z",
+      "status": "open",
+      "source_type": null,
+      "urgency": {"value": 13.5, "components": {"days_left": 1.5, "type_weight": 3, "load": 2.0}}
+    },
+    {
+      "id": "d-sih-registration",
+      "title": "Smart India Hackathon registration",
+      "type": "registration",
+      "due_at": "2026-12-13T18:00:00Z",
+      "status": "open",
+      "source_type": "event",
+      "urgency": {"value": 9.2}
+    },
+    {
+      "id": "d-step-application",
+      "title": "Google STEP application",
+      "type": "application",
+      "due_at": "2026-12-15T23:59:00Z",
+      "status": "open",
+      "source_type": "opportunity",
+      "urgency": {"value": 8.1}
+    },
+    {
+      "id": "d-ds-exam",
+      "title": "Data Structures exam",
+      "type": "exam",
+      "due_at": "2026-12-17T09:00:00Z",
+      "status": "open",
+      "source_type": null,
+      "urgency": {"value": 7.4}
+    },
+    {
+      "id": "d-old-quiz",
+      "title": "Old DBMS quiz",
+      "type": "assignment",
+      "due_at": "2026-12-05T23:59:00Z",
+      "status": "done",
+      "urgency": {"value": 0.0}
+    }
+  ],
+  "events": [
+    {
+      "id": "e-hack-night",
+      "title": "Campus Hack Night",
+      "type": "workshop",
+      "starts_at": "2026-12-13T17:00:00Z",
+      "registration_deadline": "2026-12-12T18:00:00Z",
+      "required_skills": ["React", "Git"],
+      "score": 82,
+      "reasons": ["Matches React on your profile", "Registration closes 2026-12-12"],
+      "is_registered": true
+    },
+    {
+      "id": "e-flutter-lab",
+      "title": "Flutter Build Lab",
+      "type": "workshop",
+      "starts_at": "2026-12-16T15:00:00Z",
+      "registration_deadline": "2026-12-15T18:00:00Z",
+      "required_skills": ["Dart", "Flutter"],
+      "score": 41,
+      "reasons": ["Builds the Flutter skill you have not listed"]
+    },
+    {
+      "id": "e-robotics-demo",
+      "title": "Robotics Club Demo Day",
+      "type": "seminar",
+      "starts_at": "2026-12-20T11:00:00Z",
+      "registration_deadline": null,
+      "required_skills": ["Python"],
+      "score": 63,
+      "reasons": ["Matches Python on your profile"]
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "o-sih-2026",
+      "title": "Smart India Hackathon 2026",
+      "kind": "competition",
+      "deadline_at": "2026-12-20T23:59:00Z",
+      "required_skills": ["Flutter", "Python", "Git"],
+      "score": 78,
+      "reasons": ["Covers your Flutter gap", "Matches Python on your profile"]
+    },
+    {
+      "id": "o-step-intern",
+      "title": "Google STEP Internship",
+      "kind": "internship",
+      "deadline_at": "2026-12-15T23:59:00Z",
+      "required_skills": ["Python", "DSA"],
+      "score": 71,
+      "reasons": ["Matches Python on your profile"]
+    },
+    {
+      "id": "o-merit-scholarship",
+      "title": "Merit Scholarship 2027",
+      "kind": "scholarship",
+      "deadline_at": "2026-12-28T23:59:00Z",
+      "required_skills": [],
+      "score": 52,
+      "reasons": ["Matches your interest in open source"]
+    }
+  ]
+}

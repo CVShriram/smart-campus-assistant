@@ -1,0 +1,27 @@
+# Local orchestrator state, cluster data and server logs
+.hackforge/
+
+# Secrets and local env files (backend/.env holds DATABASE_URL, JWT_SECRET, GROQ_API_KEY)
+.env
+.env.*
+!.env.example
+
+# Local scratch files
+_tmp_*
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Node / Vite
+node_modules/
+dist/
+build/
+.vite/
+
+# Logs, coverage, artifacts
+*.log
+coverage/

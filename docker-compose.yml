@@ -1,0 +1,64 @@
+# Local full-stack run:  docker compose up --build
+#   web  -> http://localhost:8080
+#   api  -> http://localhost:8000  (docs at /docs, health at /health)
+#   db   -> localhost:55433 (Postgres 18; the container still listens on 5432 internally)
+#
+# The API seeds the demo data on first start (idempotent). Secrets here are local-only
+# throwaway values; a real deployment sets JWT_SECRET and DATABASE_URL in the host panel.
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: campus
+    ports:
+      - "55433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d campus"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      target: api
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/campus
+      JWT_SECRET: local-compose-secret-0123456789abcdef0123456789abcdef
+      JWT_ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: "1440"
+      CORS_ORIGINS: http://localhost:8080,http://localhost:5173
+      APP_ENV: development
+      APP_VERSION: compose
+      APP_COMMIT: compose
+      SEED_DEMO_PASSWORD: "DemoPass!123"
+      AI_MODE: auto
+      AI_FORCE_FALLBACK: "0"
+      # GROQ_API_KEY: set it in your shell/compose override to demo a live model.
+    command: ["sh", "-c", "python -m app.seed && exec python -m uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  web:
+    build:
+      context: .
+      target: web
+      args:
+        VITE_API_BASE_URL: http://localhost:8000
+        VITE_DEMO_MODE: "true"
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:

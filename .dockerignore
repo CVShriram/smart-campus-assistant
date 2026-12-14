@@ -1,0 +1,31 @@
+.git
+.gitignore
+.github
+.hackforge
+.vscode
+.idea
+
+# Python
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.mypy_cache
+.venv
+venv
+tests/pip_audit.json
+*.log
+
+# Node / frontend build output
+**/node_modules
+**/dist
+
+# Secrets: never put a real .env in the build context; .env.example is safe
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Local-only artifacts
+integration/LAST_RUN.txt
+integration/ROUTE_AUDIT.txt
+docs/testing/reports/*.tmp

@@ -1,0 +1,43 @@
+{
+  "now_utc": "2026-12-11T12:00:00Z",
+  "profile": {
+    "user_id": "u-noor-0002",
+    "name": "Noor Fatima",
+    "year": "2",
+    "department": "Design",
+    "skills": ["Figma", "Illustrator"],
+    "interests": ["design", "accessibility"]
+  },
+  "deadlines": [
+    {
+      "id": "n-calculus-quiz",
+      "title": "Calculus quiz",
+      "type": "exam",
+      "due_at": "2026-12-14T09:00:00Z",
+      "status": "open",
+      "urgency": {"value": 6.8}
+    }
+  ],
+  "events": [
+    {
+      "id": "n-design-sprint",
+      "title": "Design Sprint Saturday",
+      "type": "workshop",
+      "starts_at": "2026-12-18T10:00:00Z",
+      "required_skills": ["Figma"],
+      "score": 74,
+      "reasons": ["Matches Figma on your profile"]
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "n-adobe-challenge",
+      "title": "Adobe Design Challenge",
+      "kind": "competition",
+      "deadline_at": "2026-12-22T23:59:00Z",
+      "required_skills": ["Figma", "Illustrator"],
+      "score": 69,
+      "reasons": ["Matches both skills on your profile"]
+    }
+  ]
+}
